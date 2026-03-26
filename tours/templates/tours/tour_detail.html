@@ -1,0 +1,30 @@
+{% extends 'tours/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h2>{{ tour.title }}</h2>
+                <p>{{ tour.description }}</p>
+                <p>📍 {{ tour.location }}</p>
+                <p>⏱️ {{ tour.duration }}</p>
+                <p>🗓️ {{ tour.date|date:"d.m.Y H:i" }}</p>
+                <p>💰 {{ tour.price }} руб.</p>
+                <p>🪑 Свободно: {{ tour.available_seats }} мест</p>
+                
+                {% if tour.available_seats > 0 %}
+                    <h4 class="mt-4">Забронировать</h4>
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary">Забронировать</button>
+                    </form>
+                {% else %}
+                    <p class="text-danger">Мест нет</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'tours/base.html' %}
+
+{% block content %}
+<h2>Мои бронирования</h2>
+
+<div class="row">
+    {% for booking in bookings %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>{{ booking.tour.title }}</h5>
+                <p>{{ booking.tour.date|date:"d.m.Y H:i" }}</p>
+                <p>Человек: {{ booking.people_count }}</p>
+                <p>Сумма: {{ booking.total_price }} руб.</p>
+                <p>Статус: 
+                    {% if booking.status == 'pending' %}⏳ Ожидает оплаты
+                    {% elif booking.status == 'paid' %}✅ Оплачен
+                    {% elif booking.status == 'cancelled' %}❌ Отменен
+                    {% endif %}
+                </p>
+                {% if booking.status == 'pending' %}
+                    <a href="/payment/process/{{ booking.id }}/" class="btn btn-success">Оплатить</a>
+                    <a href="/cancel/{{ booking.id }}/" class="btn btn-danger">Отменить</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>У вас пока нет бронирований</p>
+    {% endfor %}
+</div>
+{% endblock %}
